@@ -15,3 +15,16 @@
 .st-in{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;margin:6px 0;outline:0;color:var(--txt)}
 .st-h{color:var(--mut);font-size:13px;margin-bottom:4px}
 .st-msg{background:#1b2740;border-radius:10px;padding:10px;margin-top:12px;cursor:pointer}
+.art{max-width:720px;margin:0 auto;padding:18px 16px 60px;line-height:2}
+.art h1{font-size:26px;line-height:1.5;color:var(--acc)}
+.art h2{font-size:20px;margin-top:28px}
+.art ul{padding-inline-start:22px}
+.art a{color:var(--acc)}
+.art-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;text-decoration:none;color:var(--txt)}
+.art-card h2{margin:0 0 6px;font-size:18px;color:var(--txt)}
+.art-card p{margin:0 0 6px;color:var(--mut)}
+.art-meta{color:var(--mut);font-size:13px}
+.art-cta{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:14px;margin:28px 0;text-align:center}
+.art-faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.art-faq summary{cursor:pointer}
+.art-src{font-size:14px;color:var(--mut)}

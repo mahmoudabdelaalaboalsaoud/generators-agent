@@ -30,6 +30,7 @@ function Login() {
       <button className="pbtn" onClick={() => go(false)}>دخول</button>{' '}
       <button className="pbtn" style={{ background: '#22304a', color: '#fff' }} onClick={() => go(true)}>حساب جديد</button>
       <p style={{ color: '#f87171' }}>{m}</p>
+      <p style={{ textAlign: 'center', marginTop: 16 }}><a href="/articles" style={{ color: 'var(--acc)' }}>📰 مقالات ونصائح عن المولدات</a></p>
     </div>
   )
 }
@@ -68,7 +69,7 @@ function Chat({ s }) {
 
   const logout = () => { try { sessionStorage.removeItem('adminGo') } catch {}; sb.auth.signOut() }
   const lastA = [...msgs].reverse().find(m => m.role === 'assistant')?.content || ''
-  const quick = busy ? [] : lastA.includes('بيع ولا إيجار') ? ['بيع', 'إيجار'] : lastA.includes('القدرة كام كيلو') ? ['30 كيلو', '50 كيلو', '100 كيلو', '200 كيلو', '500 كيلو'] : lastA.includes('أنهي مدينة') ? ['القاهرة', 'الجيزة', 'الإسكندرية', 'طنطا', 'المنصورة'] : lastA.includes('«تأكيد»') ? ['تأكيد', 'إلغاء'] : []
+  const quick = busy ? [] : lastA.includes('بيع ولا إيجار') ? ['بيع', 'إيجار'] : lastA.includes('القدرة كام كيلو') ? ['30 كيلو', '50 كيلو', '100 كيلو', '200 كيلو', '500 كيلو'] : lastA.includes('أنهي مدينة') ? ['القاهرة', 'الجيزة', 'الإسكندرية', 'طنطا', 'المنصورة'] : lastA.includes('«تأكيد»') ? ['تأكيد', 'إلغاء'] : lastA.includes('تضيف إعلان تاني') ? ['انزل اعلان تاني', 'لا شكرا'] : []
   const re = /https?:\/\/\S+\.(jpg|jpeg|png|webp)/gi
   return (
     <>
