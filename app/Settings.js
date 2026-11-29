@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import { sb } from '../lib/supabase'
 
-export default function Settings({ s, admin, logout, onMine }) {
+export default function Settings({ s, admin, proj, logout, onMine }) {
   const u = s.user, md = u.user_metadata || {}
   const [name, setName] = useState(md.full_name || md.name || ''), [phone, setPhone] = useState(md.phone || '')
   const [pw, setPw] = useState(''), [msg, setMsg] = useState(''), [n, setN] = useState(null)
@@ -20,9 +20,12 @@ export default function Settings({ s, admin, logout, onMine }) {
       <div className="st-card">
         <div>{u.email} <span className="tag">{admin ? '· أدمن 👑' : '· مستخدم'}</span></div>
         <div className="tag">انضممت {new Date(u.created_at).toLocaleDateString('ar-EG')} · إعلاناتي: {n ?? '...'}</div>
+        <div className="tag">المشروع المتصل: {proj || '...'}</div>
         <div className="chips" style={{ justifyContent: 'flex-start' }}>
           <button className="chip" onClick={onMine}>📦 شوف إعلاناتي</button>
+          <a className="chip" href="/articles">📰 المقالات</a>
           {admin && <button className="chip on" onClick={() => { location.href = '/admin' }}>📊 لوحة التحكم والإحصائيات</button>}
+          {admin && <button className="chip" onClick={() => { location.href = '/admin#arts' }}>📝 إدارة المقالات</button>}
         </div>
       </div>
       <div className="st-card">

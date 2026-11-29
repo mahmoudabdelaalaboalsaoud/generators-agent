@@ -36,14 +36,15 @@ function Login() {
 }
 
 function Chat({ s }) {
-  const [tab, setTab] = useState('chat'), [msgs, setMsgs] = useState([]), [t, setT] = useState(''), [files, setFiles] = useState([]), [busy, setBusy] = useState(false), [admin, setAdmin] = useState(false)
+  const [tab, setTab] = useState('chat'), [msgs, setMsgs] = useState([]), [t, setT] = useState(''), [files, setFiles] = useState([]), [busy, setBusy] = useState(false), [admin, setAdmin] = useState(false), [proj, setProj] = useState('')
   const end = useRef()
   useEffect(() => {
-    sb.from('profiles').select('role').eq('id', s.user.id).single().then(({ data }) => {
-      const a = data?.role === 'admin'
+    fetch('/api/me', { headers: { Authorization: 'Bearer ' + s.access_token } }).then(r => r.json()).then(data => {
+      const a = data?.admin === true
+      setProj(data?.project || '')
       setAdmin(a)
       try { if (a && !sessionStorage.getItem('adminGo')) { sessionStorage.setItem('adminGo', '1'); location.href = '/admin' } } catch {}
-    })
+    }).catch(() => {})
   }, [])
   useEffect(() => { end.current?.scrollIntoView() }, [msgs, tab])
 
@@ -75,9 +76,9 @@ function Chat({ s }) {
     <>
       <div className="top">
         <span className="logo">⚡ وكيل المولدات</span>
-        <span>{admin && <a href="/admin" style={{ marginInlineEnd: 12 }}>لوحة التحكم</a>}<a href="#" onClick={logout}>خروج</a></span>
+        <span><a href="/articles" style={{ marginInlineEnd: 12 }}>المقالات</a>{admin && <a href="/admin" style={{ marginInlineEnd: 12 }}>لوحة التحكم</a>}<a href="#" onClick={logout}>خروج</a></span>
       </div>
-      {tab === 'gallery' ? <Gallery /> : tab === 'settings' ? <Settings s={s} admin={admin} logout={logout} onMine={() => { setTab('chat'); send('اعلاناتي') }} /> : (
+      {tab === 'gallery' ? <Gallery /> : tab === 'settings' ? <Settings s={s} admin={admin} proj={proj} logout={logout} onMine={() => { setTab('chat'); send('اعلاناتي') }} /> : (
         <div className="wrap">
           {!msgs.length && (
             <div className="hero">

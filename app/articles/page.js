@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { articles, minutes } from '../../content/articles'
+import { allArticles, minutes } from '../../lib/articles'
 import { NAME } from '../../lib/site'
 
+export const revalidate = 60
 export const metadata = {
   title: 'مقالات ونصائح عن المولدات الكهربائية',
   description: 'مقالات عملية عن اختيار المولد المناسب وحساب القدرة وتشغيله بأمان، مكتوبة ومراجعة على مصادر موثوقة.',
@@ -9,7 +10,8 @@ export const metadata = {
   openGraph: { title: 'مقالات ونصائح عن المولدات الكهربائية', url: '/articles', type: 'website', locale: 'ar_EG' },
 }
 
-export default function Page() {
+export default async function Page() {
+  const articles = await allArticles()
   return (
     <main className="art">
       <nav className="art-meta"><Link href="/">← {NAME}</Link></nav>

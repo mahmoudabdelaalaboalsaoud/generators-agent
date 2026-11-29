@@ -28,3 +28,4 @@
 .art-faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
 .art-faq summary{cursor:pointer}
 .art-src{font-size:14px;color:var(--mut)}
+a.chip{text-decoration:none;color:inherit}

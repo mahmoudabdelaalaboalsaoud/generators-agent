@@ -1,8 +1,9 @@
 'use client'
 import { useState, useEffect, useMemo } from 'react'
 import { sb } from '../../lib/supabase'
+import ArticleEditor from './ArticleEditor'
 
-const TABS = [['home', '📊 نظرة عامة'], ['ads', '📦 الإعلانات'], ['users', '👥 المستخدمين'], ['learn', '🧠 التعلّم']]
+const TABS = [['home', '📊 نظرة عامة'], ['ads', '📦 الإعلانات'], ['users', '👥 المستخدمين'], ['learn', '🧠 التعلّم'], ['arts', '📝 المقالات']]
 const day = d => new Date(d).toLocaleDateString('ar-EG')
 const CSS = `.ad{max-width:900px;margin:0 auto;padding:14px 14px 60px}
 .ad-top{display:flex;justify-content:space-between;align-items:center;padding:6px 0 14px;font-size:18px}
@@ -28,22 +29,24 @@ const CSS = `.ad{max-width:900px;margin:0 auto;padding:14px 14px 60px}
 
 export default function Admin() {
   const [ok, setOk] = useState(null), [me, setMe] = useState(null), [tab, setTab] = useState('home')
-  const [users, setUsers] = useState([]), [gens, setGens] = useState([]), [unk, setUnk] = useState([]), [unkErr, setUnkErr] = useState(false)
+  const [users, setUsers] = useState([]), [gens, setGens] = useState([]), [unk, setUnk] = useState([]), [unkErr, setUnkErr] = useState(false), [arts, setArts] = useState([])
   const [q, setQ] = useState(''), [st, setSt] = useState('all'), [msg, setMsg] = useState('')
 
   const load = async () => {
     const { data: { session } } = await sb.auth.getSession()
     if (!session) return setOk(false)
-    const [p, g, u] = await Promise.all([
+    await fetch('/api/me', { headers: { Authorization: 'Bearer ' + session.access_token } }).catch(() => {})
+    const [p, g, u, ar] = await Promise.all([
       sb.from('profiles').select('*').order('created_at', { ascending: false }),
       sb.from('generators').select('*').order('created_at', { ascending: false }).limit(300),
-      sb.from('unknown_log').select('*').order('created_at', { ascending: false }).limit(300)
+      sb.from('unknown_log').select('*').order('created_at', { ascending: false }).limit(300),
+      sb.from('articles').select('*').order('created_at', { ascending: false })
     ])
     const prof = p.data || []
     if (prof.find(r => r.id === session.user.id)?.role !== 'admin') return setOk(false)
-    setMe(session.user.id); setUsers(prof); setGens(g.data || []); setUnk(u.data || []); setUnkErr(!!u.error); setOk(true)
+    setMe(session.user.id); setUsers(prof); setGens(g.data || []); setUnk(u.data || []); setUnkErr(!!u.error); setArts(ar.data || []); setOk(true)
   }
-  useEffect(() => { load() }, [])
+  useEffect(() => { load(); if (location.hash === '#arts') setTab('arts') }, [])
 
   const run = async (fn, m) => { const { error } = await fn(); setMsg(error ? '⚠️ ' + error.message : '✅ ' + m); load() }
   const upUser = (id, v, m) => run(() => sb.from('profiles').update(v).eq('id', id), m)
@@ -120,6 +123,8 @@ export default function Admin() {
           ))}
         </div>
       </>}
+
+      {tab === 'arts' && <ArticleEditor arts={arts} reload={load} setMsg={setMsg} />}
 
       {tab === 'learn' && <>
         <p className="ad-h">الجمل اللي المحرك ماعرفهاش (اتبعتت لـ Gemini). أكتر جملة تتكرر هي أولى بالإضافة في «طور».</p>

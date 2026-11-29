@@ -1,7 +1,9 @@
-import { articles } from '../content/articles'
+import { allArticles } from '../lib/articles'
 import { SITE } from '../lib/site'
 
-export default function sitemap() {
+export const revalidate = 60
+export default async function sitemap() {
+  const articles = await allArticles()
   return [
     { url: SITE, lastModified: new Date() },
     { url: SITE + '/articles', lastModified: new Date() },
