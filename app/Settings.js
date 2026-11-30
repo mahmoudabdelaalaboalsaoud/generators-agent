@@ -24,6 +24,8 @@ export default function Settings({ s, admin, proj, logout, onMine }) {
         <div className="chips" style={{ justifyContent: 'flex-start' }}>
           <button className="chip" onClick={onMine}>📦 شوف إعلاناتي</button>
           <a className="chip" href="/articles">📰 المقالات</a>
+          <a className="chip" href="/generators">🏭 المعرض العام</a>
+          <a className="chip" href="/tools">🧮 الحاسبات</a>
           {admin && <button className="chip on" onClick={() => { location.href = '/admin' }}>📊 لوحة التحكم والإحصائيات</button>}
           {admin && <button className="chip" onClick={() => { location.href = '/admin#arts' }}>📝 إدارة المقالات</button>}
         </div>

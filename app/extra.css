@@ -29,3 +29,9 @@
 .art-faq summary{cursor:pointer}
 .art-src{font-size:14px;color:var(--mut)}
 a.chip{text-decoration:none;color:inherit}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0}
+.tbl td{padding:8px;border-bottom:1px solid var(--line)}
+.res{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:14px;margin:14px 0;line-height:2}
+.row2{display:flex;gap:8px;align-items:center;margin:4px 0}
+.row2 span{flex:1}
+.row2 .st-in{width:110px;margin:0}

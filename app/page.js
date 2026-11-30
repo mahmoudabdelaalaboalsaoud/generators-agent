@@ -30,7 +30,7 @@ function Login() {
       <button className="pbtn" onClick={() => go(false)}>دخول</button>{' '}
       <button className="pbtn" style={{ background: '#22304a', color: '#fff' }} onClick={() => go(true)}>حساب جديد</button>
       <p style={{ color: '#f87171' }}>{m}</p>
-      <p style={{ textAlign: 'center', marginTop: 16 }}><a href="/articles" style={{ color: 'var(--acc)' }}>📰 مقالات ونصائح عن المولدات</a></p>
+      <p style={{ textAlign: 'center', marginTop: 16 }}><a href="/articles" style={{ color: 'var(--acc)' }}>📰 مقالات ونصائح عن المولدات</a> · <a href="/generators" style={{ color: 'var(--acc)' }}>🏭 المعرض</a> · <a href="/tools" style={{ color: 'var(--acc)' }}>🧮 حاسبات</a></p>
     </div>
   )
 }
